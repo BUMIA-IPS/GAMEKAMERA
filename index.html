@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Pilih Sisi – Kuis Gerak</title>
+<meta name="claude:search" content="Kuis gerak untuk layar interaktif di kelas. Guru memasukkan materi, AI membuat soal dua pilihan, lalu siswa berdiri di sisi A atau B di depan kamera.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<main id="setup">
+<h1>Pilih Sisi</h1><p class="by">Dibuat oleh Zumrotul Ilmiah</p>
+<section class="box"><h2>1. Materi</h2><textarea id="topic" rows="4" placeholder="Masukkan topik atau tempel materi (mapel apa saja)"></textarea>
+<div class="row">
+<label>Jenjang<select id="lv"><option>SD</option><option selected>SMP</option><option>SMA/SMK</option><option>Umum</option></select></label>
+<label>Jumlah soal<input id="n" type="number" value="10" min="1" max="30"></label>
+<label>Timer (detik)<input id="t" type="number" value="10" min="3" max="120"></label>
+</div>
+<div class="row"><button id="gen">Buatkan soal dari materi ini dengan AI</button><button id="add" class="o">Tambah soal manual</button></div>
+<p id="msg" role="status"></p></section>
+<section class="box"><h2>2. Kamera</h2><button id="camon">Nyalakan kamera</button><p id="cm" role="status"></p><video id="pv" autoplay playsinline muted hidden></video></section>
+<section class="box"><label>Kalau timer habis<select id="auto"><option value="3">Tampilkan jawaban 3 detik, lalu lanjut otomatis</option><option value="0">Langsung ke soal berikutnya</option><option value="-1">Tunggu tombol ditekan</option></select></label></section>
+<section class="box">
+<h2>Preview soal</h2><div id="list"></div>
+<div class="row"><button id="play" class="g">Mulai game</button><button id="mus" class="o">Musik: nyala</button></div></section>
+</main>
+<div id="game" hidden>
+<video id="cam" autoplay playsinline muted></video><div class="side" id="sa"></div><div class="side" id="sb"></div>
+<div id="top"><div id="no"></div><div id="qt"></div></div><div id="tm"></div>
+<div class="op" id="oa"></div><div class="op" id="ob"></div><div id="ans" hidden></div>
+<div id="ctl"><button id="next" class="g"></button><button id="mus2" class="o">Musik</button><button id="quit" class="o">Keluar</button></div>
+</div>
+<script src="script.js"></script></body></html>
